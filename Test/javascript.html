@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .first{
+            background-color: blue;
+            color: red;
+            height: 400px;
+            width: 400px;
+        }
+        .mybutton{
+            background-color:darkgreen ;
+        }
+        .button{
+           background-color: brown;
+
+        }
+
+    </style>
+</head>
+<body>
+    <div class="first"></div>
+    <button type="buttom" onclick="changecolor('darkgreen')" class="mybutton">Click me!</button>
+    <button type="buttom" onclick="changecolor('brown')" class="button">Click me!</button>
+   
+   <script>
+    function changecolor(color) {
+        document.getElementById("box").style.backgroungcolor = color;
+    }
+   </script>
+   
+</body>
+</html>

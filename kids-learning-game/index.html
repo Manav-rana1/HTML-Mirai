@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Little Explorers — Fun Kids Learning Game</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Decorative Sky Background -->
+  <div class="sky-backdrop" aria-hidden="true">
+    <div class="sun"></div>
+    <div class="cloud cloud-1"></div>
+    <div class="cloud cloud-2"></div>
+    <div class="cloud cloud-3"></div>
+    <div class="hills"></div>
+  </div>
+
+  <!-- Confetti Layer -->
+  <div id="confetti-layer" class="confetti-layer" aria-hidden="true"></div>
+
+  <div class="app-shell">
+    <!-- Top Header & Mascot HUD -->
+    <header class="top-hud">
+      <div class="mascot-box" id="mascot-box" role="button" tabindex="0" title="Tap Bobo for a hello!">
+        <div class="mascot-avatar" id="mascot-avatar" aria-hidden="true">
+          <svg viewBox="0 0 100 100" class="owl-svg">
+            <circle cx="50" cy="54" r="36" fill="#8B5CF6" />
+            <circle cx="50" cy="64" r="24" fill="#DDD6FE" />
+            <polygon points="22,28 36,14 40,34" fill="#7C3AED" />
+            <polygon points="78,28 64,14 60,34" fill="#7C3AED" />
+            <circle cx="37" cy="46" r="11" fill="#FFFFFF" />
+            <circle cx="63" cy="46" r="11" fill="#FFFFFF" />
+            <circle cx="38" cy="46" r="5.5" fill="#1E1B4B" class="owl-pupil" />
+            <circle cx="62" cy="46" r="5.5" fill="#1E1B4B" class="owl-pupil" />
+            <circle cx="40" cy="44" r="2" fill="#FFFFFF" />
+            <circle cx="64" cy="44" r="2" fill="#FFFFFF" />
+            <polygon points="44,54 56,54 50,63" fill="#F59E0B" />
+            <ellipse cx="22" cy="60" rx="8" ry="15" fill="#7C3AED" transform="rotate(15 22 60)" />
+            <ellipse cx="78" cy="60" rx="8" ry="15" fill="#7C3AED" transform="rotate(-15 78 60)" />
+          </svg>
+        </div>
+        <div class="speech-bubble" id="mascot-message">
+          Hi! I'm Bobo! Tap anything to learn and play!
+        </div>
+      </div>
+
+      <div class="hud-controls">
+        <button class="hud-pill star-pill" id="star-jar-btn" type="button" title="View your Stickers!">
+          <span class="star-icon">⭐</span>
+          <span id="star-count">0</span>
+        </button>
+        <button class="hud-pill sound-pill" id="sound-toggle-btn" type="button" aria-pressed="true">
+          <span id="sound-icon">🔊</span>
+          <span id="sound-label">Sound On</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Mode Switcher -->
+    <nav class="mode-nav" aria-label="Learning Worlds">
+      <button class="mode-tab active" data-mode="abc" type="button">
+        <span class="tab-emoji">🔤</span>
+        <span>ABCs</span>
+      </button>
+      <button class="mode-tab" data-mode="animals" type="button">
+        <span class="tab-emoji">🐾</span>
+        <span>Animals</span>
+      </button>
+      <button class="mode-tab" data-mode="numbers" type="button">
+        <span class="tab-emoji">🔢</span>
+        <span>123s</span>
+      </button>
+      <button class="mode-tab" data-mode="colors" type="button">
+        <span class="tab-emoji">🎨</span>
+        <span>Colors</span>
+      </button>
+      <button class="mode-tab" data-mode="stickers" type="button">
+        <span class="tab-emoji">🏆</span>
+        <span>Stickers</span>
+      </button>
+    </nav>
+
+    <!-- Sub-mode Toolbar (Explore vs Quiz) -->
+    <div class="submode-bar" id="submode-bar">
+      <div class="submode-pills" id="submode-pills">
+        <button class="sub-btn active" data-submode="explore" type="button">✨ Explore &amp; Tap</button>
+        <button class="sub-btn" data-submode="quiz" type="button">🎯 Fun Quiz Game</button>
+      </div>
+      <div class="streak-badge" id="streak-badge" hidden>
+        🔥 Streak: <span id="streak-count">0</span>
+      </div>
+    </div>
+
+    <!-- Main Interactive Stage -->
+    <main class="game-stage" id="game-stage" aria-live="polite"></main>
+  </div>
+
+  <!-- Spotlight Modal for ABCs -->
+  <div class="spotlight-backdrop" id="spotlight-modal" hidden role="dialog" aria-modal="true" aria-labelledby="spotlight-title">
+    <div class="spotlight-card" id="spotlight-card">
+      <button class="close-spotlight" id="close-spotlight" type="button" aria-label="Close">✕</button>
+      <div class="spotlight-bubbles" id="spotlight-bubbles" aria-hidden="true"></div>
+      <div class="spotlight-letter" id="spotlight-letter">Aa</div>
+      <div class="spotlight-emoji" id="spotlight-emoji">🍎</div>
+      <h2 class="spotlight-word" id="spotlight-title">Apple</h2>
+      <p class="spotlight-sentence" id="spotlight-sentence">A is for crunchy red Apple!</p>
+      <div class="spotlight-actions">
+        <button class="toy-btn nav-btn" id="prev-letter-btn" type="button">⬅️ Prev</button>
+        <button class="toy-btn hear-btn" id="hear-letter-btn" type="button">🔊 Hear Again</button>
+        <button class="toy-btn nav-btn" id="next-letter-btn" type="button">Next ➡️</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="audio.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

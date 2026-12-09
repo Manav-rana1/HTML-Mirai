@@ -1,0 +1,78 @@
+const ABC_DATA = [
+  { letter: 'A', word: 'Apple', emoji: '🍎', sentence: 'A is for crunchy red Apple!', accent: '#ef4444', shadow: '#fca5a5' },
+  { letter: 'B', word: 'Ball', emoji: '⚽', sentence: 'B is for bouncy Ball!', accent: '#3b82f6', shadow: '#93c5fd' },
+  { letter: 'C', word: 'Cat', emoji: '🐱', sentence: 'C is for cuddly Cat!', accent: '#f97316', shadow: '#fdba74' },
+  { letter: 'D', word: 'Dog', emoji: '🐶', sentence: 'D is for friendly Dog!', accent: '#d97706', shadow: '#fcd34d' },
+  { letter: 'E', word: 'Elephant', emoji: '🐘', sentence: 'E is for big gray Elephant!', accent: '#6366f1', shadow: '#a5b4fc' },
+  { letter: 'F', word: 'Fish', emoji: '🐠', sentence: 'F is for swimming Fish!', accent: '#06b6d4', shadow: '#67e8f9' },
+  { letter: 'G', word: 'Grapes', emoji: '🍇', sentence: 'G is for juicy Grapes!', accent: '#9333ea', shadow: '#d8b4fe' },
+  { letter: 'H', word: 'Hat', emoji: '🎩', sentence: 'H is for magic Hat!', accent: '#475569', shadow: '#cbd5e1' },
+  { letter: 'I', word: 'Ice Cream', emoji: '🍦', sentence: 'I is for sweet Ice Cream!', accent: '#ec4899', shadow: '#f9a8d4' },
+  { letter: 'J', word: 'Juice', emoji: '🧃', sentence: 'J is for yummy Juice!', accent: '#f59e0b', shadow: '#fde68a' },
+  { letter: 'K', word: 'Kite', emoji: '🪁', sentence: 'K is for flying Kite!', accent: '#10b981', shadow: '#6ee7b7' },
+  { letter: 'L', word: 'Lion', emoji: '🦁', sentence: 'L is for mighty Lion!', accent: '#ea580c', shadow: '#fdba74' },
+  { letter: 'M', word: 'Monkey', emoji: '🐵', sentence: 'M is for silly Monkey!', accent: '#b45309', shadow: '#fcd34d' },
+  { letter: 'N', word: 'Nest', emoji: '🪺', sentence: 'N is for cozy bird Nest!', accent: '#65a30d', shadow: '#bef264' },
+  { letter: 'O', word: 'Orange', emoji: '🍊', sentence: 'O is for sweet Orange!', accent: '#f97316', shadow: '#fdba74' },
+  { letter: 'P', word: 'Penguin', emoji: '🐧', sentence: 'P is for waddling Penguin!', accent: '#0284c7', shadow: '#7dd3fc' },
+  { letter: 'Q', word: 'Queen', emoji: '👑', sentence: 'Q is for royal Queen!', accent: '#eab308', shadow: '#fef08a' },
+  { letter: 'R', word: 'Rainbow', emoji: '🌈', sentence: 'R is for colorful Rainbow!', accent: '#ec4899', shadow: '#f9a8d4' },
+  { letter: 'S', word: 'Sun', emoji: '☀️', sentence: 'S is for shining Sun!', accent: '#f59e0b', shadow: '#fde047' },
+  { letter: 'T', word: 'Train', emoji: '🚂', sentence: 'T is for choo-choo Train!', accent: '#dc2626', shadow: '#fca5a5' },
+  { letter: 'U', word: 'Umbrella', emoji: '☂️', sentence: 'U is for rainy Umbrella!', accent: '#8b5cf6', shadow: '#c4b5fd' },
+  { letter: 'V', word: 'Violin', emoji: '🎻', sentence: 'V is for musical Violin!', accent: '#b45309', shadow: '#fcd34d' },
+  { letter: 'W', word: 'Whale', emoji: '🐳', sentence: 'W is for splashing Whale!', accent: '#0ea5e9', shadow: '#7dd3fc' },
+  { letter: 'X', word: 'Xylophone', emoji: '🎶', sentence: 'X is for playing Xylophone!', accent: '#db2777', shadow: '#f9a8d4' },
+  { letter: 'Y', word: 'Yo-Yo', emoji: '🪀', sentence: 'Y is for spinning Yo-Yo!', accent: '#16a34a', shadow: '#86efac' },
+  { letter: 'Z', word: 'Zebra', emoji: '🦓', sentence: 'Z is for striped Zebra!', accent: '#334155', shadow: '#94a3b8' },
+];
+
+const ANIMALS_DATA = [
+  { id: 'dog', name: 'Dog', emoji: '🐶', soundText: 'Woof! Woof!', accent: '#f59e0b', shadow: '#fde68a', tint: '#fef3c7' },
+  { id: 'cat', name: 'Cat', emoji: '🐱', soundText: 'Meow!', accent: '#f97316', shadow: '#fdba74', tint: '#ffedd5' },
+  { id: 'cow', name: 'Cow', emoji: '🐮', soundText: 'Moooo!', accent: '#64748b', shadow: '#cbd5e1', tint: '#f1f5f9' },
+  { id: 'duck', name: 'Duck', emoji: '🦆', soundText: 'Quack! Quack!', accent: '#eab308', shadow: '#fef08a', tint: '#fef9c3' },
+  { id: 'frog', name: 'Frog', emoji: '🐸', soundText: 'Ribbit! Ribbit!', accent: '#22c55e', shadow: '#86efac', tint: '#dcfce7' },
+  { id: 'lion', name: 'Lion', emoji: '🦁', soundText: 'Roooaaar!', accent: '#ea580c', shadow: '#fdba74', tint: '#ffedd5' },
+  { id: 'sheep', name: 'Sheep', emoji: '🐑', soundText: 'Baaaa!', accent: '#ec4899', shadow: '#f9a8d4', tint: '#fce7f3' },
+  { id: 'pig', name: 'Pig', emoji: '🐷', soundText: 'Oink! Oink!', accent: '#f472b6', shadow: '#fbcfe8', tint: '#fdf2f8' },
+  { id: 'rooster', name: 'Rooster', emoji: '🐓', soundText: 'Cock-a-doodle-doo!', accent: '#ef4444', shadow: '#fca5a5', tint: '#fee2e2' },
+  { id: 'owl', name: 'Owl', emoji: '🦉', soundText: 'Hoo! Hoo!', accent: '#8b5cf6', shadow: '#c4b5fd', tint: '#ede9fe' },
+  { id: 'elephant', name: 'Elephant', emoji: '🐘', soundText: 'Pawoo!', accent: '#3b82f6', shadow: '#93c5fd', tint: '#dbeafe' },
+  { id: 'horse', name: 'Horse', emoji: '🐴', soundText: 'Neigh!', accent: '#b45309', shadow: '#fcd34d', tint: '#fef3c7' },
+];
+
+const NUMBERS_DATA = [
+  { num: 1, word: 'One', emoji: '☀️' },
+  { num: 2, word: 'Two', emoji: '🦋' },
+  { num: 3, word: 'Three', emoji: '🍓' },
+  { num: 4, word: 'Four', emoji: '🚗' },
+  { num: 5, word: 'Five', emoji: '⭐' },
+  { num: 6, word: 'Six', emoji: '🎈' },
+  { num: 7, word: 'Seven', emoji: '🍎' },
+  { num: 8, word: 'Eight', emoji: '🐟' },
+  { num: 9, word: 'Nine', emoji: '🌸' },
+  { num: 10, word: 'Ten', emoji: '🧁' },
+];
+
+const COLORS_DATA = [
+  { color: 'Red', shape: 'Heart', hex: '#ef4444', shadow: '#fca5a5', note: 261.63 },
+  { color: 'Orange', shape: 'Circle', hex: '#f97316', shadow: '#fdba74', note: 293.66 },
+  { color: 'Yellow', shape: 'Star', hex: '#eab308', shadow: '#fef08a', note: 329.63 },
+  { color: 'Green', shape: 'Triangle', hex: '#22c55e', shadow: '#86efac', note: 349.23 },
+  { color: 'Blue', shape: 'Square', hex: '#3b82f6', shadow: '#93c5fd', note: 392.0 },
+  { color: 'Purple', shape: 'Diamond', hex: '#a855f7', shadow: '#d8b4fe', note: 440.0 },
+  { color: 'Pink', shape: 'Flower', hex: '#ec4899', shadow: '#f9a8d4', note: 493.88 },
+  { color: 'Teal', shape: 'Moon', hex: '#14b8a6', shadow: '#99f6e4', note: 523.25 },
+];
+
+const STICKERS_DATA = [
+  { id: 'rocket', name: 'Space Rocket', emoji: '🚀', stars: 3 },
+  { id: 'unicorn', name: 'Magic Unicorn', emoji: '🦄', stars: 6 },
+  { id: 'dino', name: 'Happy Dino', emoji: '🦕', stars: 10 },
+  { id: 'rainbow', name: 'Sky Rainbow', emoji: '🌈', stars: 15 },
+  { id: 'teddy', name: 'Cuddly Bear', emoji: '🧸', stars: 20 },
+  { id: 'crown', name: 'Super Crown', emoji: '👑', stars: 28 },
+  { id: 'butterfly', name: 'Golden Butterfly', emoji: '🦋', stars: 36 },
+  { id: 'trophy', name: 'Champion Trophy', emoji: '🏆', stars: 50 },
+];

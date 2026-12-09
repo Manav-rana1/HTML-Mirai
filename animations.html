@@ -1,18 +1,37 @@
 <!DOCTYPE html>
 <html>
 <head>
-<style> 
-div {
-  width: 300px;
-  height: 300px;
+<style>
+/* Small rotating circle */
+.circle {
+  width: 60px;
+  height: 60px;
   background-color: red;
-  animation-name: m123;
-  animation-duration: 4s;
+  border-radius: 50%;
+  animation: rotate 2s linear infinite,
+             colorShift 4s ease-in-out infinite;
 }
-
-@keyframes m123 {
-  from {background-color: blue;}
-  to {background-color: yellow;}
+@keyframes rotate {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+@keyframes colorShift {
+  0%   { background-color: blue; }
+  50%  { background-color: yellow; }
+  100% { background-color: blue; }
+}
+.top-left, .top-right, .bottom-left, .bottom-right {
+  position: absolute;
+}
+.top-left   { top: 20px; left: 20px; }
+.top-right  { top: 20px; right: 20px; }
+.bottom-left{ bottom: 20px; left: 20px; }
+.bottom-right{ bottom: 20px; right: 20px; }
+.circle{bottom:60px; top: 60px ; right:60px; left:60px;}
+body {
+  position: relative;
+  min-height: 100vh;
+  margin: 0;
 }
 </style>
 </head>
@@ -20,7 +39,11 @@ div {
 
 <h1>CSS Animation</h1>
 
-<div></div>
+    <div class="circle top-left"></div>
+    <div class="circle top-right"></div>
+    <div class="circle bottom-left"></div>
+    <div class="circle bottom-right"></div>
+    <div class="circle"></div>
 
 
 </body>
